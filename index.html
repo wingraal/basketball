@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Баскетбольный тест для моей принцессы</title>
+<meta name="claude:search" content="Тест по баскетболу на русском: 22 вопроса о терминах, правилах и игроках, по четыре варианта ответа. Сразу показывает верный ответ с пояснением и итоговый счёт. Викторина, квиз.">
+<style>
+:root{--bg:#f6f1ea;--card:#fff;--ink:#1d1a17;--mute:#6b625a;--line:#e2d9ce;--acc:#d9601a;--ok:#1f7a45;--okbg:#e2f3e8;--no:#b3302a;--nobg:#fbe6e4}
+@media (prefers-color-scheme:dark){:root{--bg:#161311;--card:#211d1a;--ink:#f2ede7;--mute:#a89e94;--line:#38312b;--acc:#f07a32;--ok:#6fd39a;--okbg:#173224;--no:#ff8d86;--nobg:#3a1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>h1{margin:0 0 4px;font-size:28px}.sub{color:var(--mute);margin:0 0 20px}.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:8px 0 16px}</style>
+<h1>👑🏀 Баскетбольный тест для моей принцессы</h1>
+<p class="sub">22 вопроса: термины, правила (ФИБА) и игроки</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="meta"><span id="num"></span><span id="score"></span></div>
+<style>#box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}h2{font-size:19px;margin:0 0 16px}.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}.opt:not(:disabled):hover{border-color:var(--acc)}.opt:disabled{cursor:default}.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}.why{margin:14px 0 0;color:var(--mute)}.next{margin-top:16px;width:100%;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:600}.big{font-size:48px;font-weight:700;color:var(--acc);margin:8px 0}li{margin-bottom:10px}</style>
+<div id="box" aria-live="polite"></div>
+</main>
+<script>
+// Первый вариант в каждом вопросе — верный; на экране порядок перемешивается
+const Q=[
+["Сколько игроков одной команды одновременно находится на площадке?",["5","6","4","7"],"На площадке по пять игроков от каждой команды."],
+["Сколько длится одна четверть по правилам ФИБА?",["10 минут","12 минут","15 минут","8 минут"],"ФИБА — 4 четверти по 10 минут, в НБА — по 12."],
+["Сколько времени даётся команде на атаку?",["24 секунды","30 секунд","20 секунд","35 секунд"],"За 24 секунды нужно выполнить бросок, чтобы мяч коснулся кольца."],
+["За сколько секунд нужно перевести мяч из тыловой зоны в передовую?",["8","5","10","12"],"Это «правило 8 секунд»."],
+["Что такое «пробежка»?",["Перемещение с мячом без ведения с нарушением правил шагов","Быстрая атака после перехвата","Бег игрока без мяча под кольцо","Повторное ведение после остановки"],"Лишние шаги с мячом в руках — нарушение."],
+["Что называют «двойным ведением»?",["Возобновление ведения после того, как игрок взял мяч в руки","Ведение мяча двумя игроками по очереди","Два проброса мяча между ног подряд","Передача самому себе от щита"],"Также нарушением считается ведение двумя руками одновременно."],
+["Что такое «подбор»?",["Овладение мячом после неудачного броска","Отбор мяча у дриблёра","Приём мяча из-за боковой","Накрывание броска"],"Подборы бывают в нападении и в защите."],
+["Что такое «ассист»?",["Передача, после которой партнёр сразу забивает","Заслон для партнёра","Помощь в защите","Бросок с отскоком от щита"],"По-русски — результативная передача."],
+["Что такое «блок-шот»?",["Накрывание броска соперника без нарушения правил","Заслон защитнику","Бросок сверху в кольцо","Фол при броске"],"Защитник отбивает мяч, летящий с руки бросающего."],
+["Сколько очков даёт точный штрафной бросок?",["1","2","3","0,5"],"Каждый реализованный штрафной — одно очко."],
+["Расстояние трёхочковой дуги от кольца по правилам ФИБА:",["6,75 м","6,25 м","7,24 м","5,80 м"],"6,25 м было раньше, 7,24 м — максимум в НБА."],
+["На какой высоте находится кольцо?",["3,05 м","2,90 м","3,25 м","2,75 м"],"3,05 м, то есть 10 футов."],
+["Сколько секунд нападающий может находиться в трёхсекундной зоне, пока его команда владеет мячом в передовой зоне?",["3","5","8","2"],"Отсюда и название зоны."],
+["После какого по счёту фола игрок удаляется из матча по правилам ФИБА?",["Пятого","Шестого","Четвёртого","Третьего"],"В НБА лимит — шесть фолов."],
+["Что такое «дабл-дабл»?",["Не менее 10 в двух статистических показателях за матч","Два трёхочковых подряд","Двойное ведение","Два фола за одну атаку"],"Например, 12 очков и 11 подборов."],
+["Что такое «данк»?",["Бросок, при котором игрок вкладывает мяч в кольцо сверху","Бросок с центра площадки","Передача за спиной","Бросок, не коснувшийся кольца"],"По-русски — бросок сверху."],
+["Что такое «пик-н-ролл»?",["Партнёр ставит заслон игроку с мячом и затем открывается к кольцу","Быстрый отрыв после подбора","Бросок в прыжке с отклонением","Прессинг по всей площадке"],"Pick — заслон, roll — разворот и рывок к кольцу."],
+["Угадай баскетболиста: 6 чемпионств с «Чикаго Буллз», легендарный номер 23",["Майкл Джордан","Скотти Пиппен","Мэджик Джонсон","Ларри Бёрд"],"Джордан выиграл все шесть финалов, в которых играл."],
+["Угадай баскетболиста: всю карьеру провёл в «Лейкерс» и набрал 81 очко в одном матче",["Коби Брайант","Шакил О’Нил","Карим Абдул-Джаббар","Дуэйн Уэйд"],"Это случилось в 2006 году в игре с «Торонто»."],
+["Угадай баскетболиста: лучший снайпер в истории НБА по сумме очков за карьеру",["Леброн Джеймс","Карим Абдул-Джаббар","Карл Мэлоун","Кевин Дюрант"],"В 2023 году он обошёл Абдул-Джаббара."],
+["Угадай баскетболиста: звезда «Голден Стэйт», рекордсмен НБА по трёхочковым",["Стефен Карри","Клэй Томпсон","Рэй Аллен","Джеймс Харден"],"Карри изменил отношение к дальним броскам."],
+["Угадай баскетболиста по прозвищу «Греческий фрик», чемпион 2021 года с «Милуоки»",["Яннис Адетокунбо","Никола Йокич","Лука Дончич","Джоэл Эмбиид"],"В финале 2021 года он стал самым ценным игроком."]
+];
+const $=id=>document.getElementById(id);
+const mix=()=>Q.map(()=>[0,1,2,3].sort(()=>Math.random()-.5));
+let s;
+function fresh(){return{i:0,ans:[],order:mix()}}
+function render(){
+ const done=s.i>=Q.length, right=s.ans.filter(a=>a===0).length, box=$('box');
+ $('fill').style.width=s.ans.length/Q.length*100+'%';
+ $('num').textContent=done?'Готово':`Вопрос ${s.i+1} из ${Q.length}`;
+ $('score').textContent='Верно: '+right;
+ box.textContent='';
+ const add=(tag,text,cls,parent=box)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e};
+ if(done){
+  add('h2','Твой результат');add('div',right+' / '+Q.length,'big');
+  add('p',right>=Q.length*.85?'Отлично — знаешь игру как тренер!':right>=Q.length*.6?'Хорошо, но есть что повторить.':'Стоит повторить правила и попробовать ещё раз.');
+  const miss=Q.filter((q,n)=>s.ans[n]!==0);
+  if(miss.length){add('h2','Разбор ошибок');const ul=add('ul','');miss.forEach(q=>add('li',q[0]+' — '+q[1][0],'',ul))}
+  add('button','Пройти заново','next').onclick=()=>{s=fresh();render()};
+  return;
+ }
+ const [q,o,why]=Q[s.i], picked=s.ans[s.i];
+ add('h2',q);
+ s.order[s.i].forEach(k=>{
+  const b=add('button',o[k],'opt');
+  if(picked!==undefined){b.disabled=true;if(k===0){b.classList.add('ok');b.textContent='✓ '+o[k]}else if(k===picked){b.classList.add('no');b.textContent='✗ '+o[k]}}
+  else b.onclick=()=>{s.ans[s.i]=k;render()};
+ });
+ if(picked!==undefined){
+  add('p',(picked===0?'Верно! ':'Неверно. ')+why,'why');
+  add('button',s.i===Q.length-1?'Показать результат':'Следующий вопрос','next').onclick=()=>{s.i++;render()};
+ }
+}
+function start(d){s=d&&d.order?d:fresh();render()}
+window.claude?.hot?.snapshot(()=>s);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
